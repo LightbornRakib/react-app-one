@@ -1,4 +1,5 @@
-import daisyui from "daisyui";
+// tailwind.config.js (or tailwind.config.cjs if using CommonJS)
+import daisyui from 'daisyui';
 
 /** @type {import('tailwindcss').Config} */
 export default {
