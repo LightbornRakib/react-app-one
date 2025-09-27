@@ -15,13 +15,18 @@ let Answer =0;
 let progressCount = 0;
 const TrackProgressCount =()=>{
   progressCount +=1;
-  if(progressCount>10) {
-    progressCount = 10;
+  if(progressCount>=10 || progressCount+Answer==0) {
+   progressCount=10;
+    toast.error('All the Tickets are In Progress');
   }
 }
 const TrackResolvedCount =()=>{
   progressCount -=1;
   Answer+=1;
+  if(Answer>=10) {
+    
+    toast.error('All the Tickets are Resolved');
+  }
 } 
 
 
@@ -46,6 +51,10 @@ function App() {
     
     
   });
+if(Answer>=10) {
+  toast.error('No ticket available');
+}
+
 };
   
   

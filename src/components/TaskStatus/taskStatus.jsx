@@ -42,12 +42,19 @@ const TaskStatus = ({ shownTickets, setShownTickets, trackResolvedCount }) => {
              
              <div className='flex flex-col gap-4 w-1/3'>
              <p className=' text-2xl font-bold'>Customer Tickets:</p>
-            {column1.map((ticket) => (
+           
+           {column1.length===0?(
+
+                <div className="bg-gray-100 p-4 rounded-lg text-center text-gray-400">
+                  No tickets in this column
+                </div>
+           ):(
+            column1.map((ticket) => (
                     <Ticket ticket={ticket} key={ticket.id} />
-                )).reverse()}
+                )).reverse()
              
             
-            
+           )};
               
          </div>
 
@@ -68,14 +75,30 @@ const TaskStatus = ({ shownTickets, setShownTickets, trackResolvedCount }) => {
              <br />
              <div className='grid gap-2'>
                 
-                {visibleTickets.reverse().map((ticket) => (
-                    <div key={ticket.id} className='bg-white p-2 rounded-lg' >
-                       
-                        <p className='font-bold text-center'>{ticket.title}</p>
-                        <br />
-                        <button className='btn btn-primary w-full' onClick={() => {handleComplete(ticket); trackResolvedCount(); removeTicket(ticket.id);}}>Complete</button>
-                    </div>
-                ))}
+                {visibleTickets.length === 0 ? (
+    // Placeholder when no tickets
+    <div className="bg-gray-100 p-4 rounded-lg text-center text-gray-500">
+     Select a ticket to add to Task Status
+    </div>
+  ) : (
+    // Render tickets when present
+    <div className="grid gap-2">
+      {visibleTickets.reverse().map((ticket) => (
+        <div
+          key={ticket.id}
+          className="bg-white p-2 rounded-lg flex flex-col items-center gap-2"
+        >
+          <p className="font-bold text-center">{ticket.title}</p>
+          <button
+            className="btn btn-primary w-full"
+            onClick={() => handleComplete(ticket)}
+          >
+            Complete
+          </button>
+        </div>
+      ))}
+    </div>
+  )}
 
                 </div>
                 
