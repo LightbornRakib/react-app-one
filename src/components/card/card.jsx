@@ -4,7 +4,7 @@ import BGpng from "../../assets/vector1.png";
 const Card = ({ progress }) => {
   return (
     <div
-      className="flex flex-col sm:flex-row justify-between items-center p-4 w-full rounded-xl shadow-lg"
+      className="flex flex-col sm:flex-row justify-between items-center p-4  w-full rounded-xl shadow-lg xl:h-[200px]"
       style={{
         background: "linear-gradient(to right, #9c27b0, #6a1b9a, #4a148c)",
       }}
@@ -13,7 +13,7 @@ const Card = ({ progress }) => {
       <img
         src={BGpng}
         alt="Left"
-        className="w-12 h-12 sm:w-16 sm:h-16 rotate-180"
+        className="xl:w-[25vh] xl:h-[25vh] sm:w-16 sm:h-16 rotate-180 "
       />
 
       {/* Center Info */}
@@ -26,7 +26,7 @@ const Card = ({ progress }) => {
       <img
         src={BGpng}
         alt="Right"
-        className="w-12 h-12 sm:w-16 sm:h-16 rotate-90"
+        className="xl:w-[25vh] xl:h-[25vh] sm:w-16 sm:h-16 rotate-90"
       />
     </div>
   );

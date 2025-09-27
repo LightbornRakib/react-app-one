@@ -3,7 +3,7 @@ import React from "react";
 const Card1 = ({ progress }) => {
   return (
     <div
-      className="flex flex-col sm:flex-row justify-between items-center p-4 w-full rounded-xl shadow-md"
+      className="flex flex-col sm:flex-row justify-between items-center p-4 w-full rounded-xl shadow-md xl:h-[200px]"
       style={{
         background: "linear-gradient(to right, #a8e6a1, #4caf50, #1b5e20)",
       }}
@@ -12,7 +12,7 @@ const Card1 = ({ progress }) => {
       <img
         src="/vector1.png"
         alt="Left"
-        className="w-12 h-12 sm:w-16 sm:h-16 rotate-180 "
+        className="xl:w-[25vh] xl:h-[25vh] sm:w-16 sm:h-16 rotate-180 "
       />
 
       {/* Center Info */}
@@ -27,7 +27,7 @@ const Card1 = ({ progress }) => {
       <img
         src="/vector1.png"
         alt="Right"
-        className="w-12 h-12 sm:w-16 sm:h-16 rotate-90"
+        className="xl:w-[25vh] xl:h-[25vh] sm:w-16 sm:h-16 rotate-90"
       />
     </div>
   );
