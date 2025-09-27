@@ -13,16 +13,16 @@ const Card1 = ({progress}) => {
   <img
     src="/vector1.png"
     alt=""
-    className="rotate-180 w-[30vh] border"
+    className="rotate-180 w-[30vh] "
   />
-  <div className="grid w-full justify-center items-center gap-4 border-8">
-    <p className="text-white border">In-Progress</p>
-    <p className="text-2xl font-bold text-white text-center border">{progress}</p>
+  <div className="grid w-full justify-center items-center gap-4">
+    <p className="text-white ">In-Progress</p>
+    <p className="text-2xl font-bold text-white text-center ">{progress}</p>
   </div>
   <img
     src="/vector1.png"
     alt=""
-    className="rotate-90 w-[30vh] border"
+    className="rotate-90 w-[30vh] "
   />
 </div>
 

@@ -21,15 +21,17 @@ function Navbar({clickFunc}) {
         <li><a>Item 3</a></li>
       </ul>
     </div> */}
-    <a className="btn btn-ghost text-xl">CS - Ticket System</a>
+    <a className="btn btn-ghost text-xl font-bold">CS - Ticket System</a>
   </div>
 
   <div className="navbar-end flex gap-4">
     <a className="btn">Home</a>
     <a className="btn">FAQ</a>
-    <a className="btn">Button</a>
-    <a className="btn">Button</a>
-    <a className="btn"  onClick={clickFunc} >New Ticket</a>
+    <a className="btn">Changelog</a>
+    <a className="btn">Blog</a>
+    <a className="btn">Download</a>
+    <a className="btn">Contact</a>
+    <a className="btn bg-blue-800"  onClick={clickFunc} ><i className="fa-solid fa-plus"></i>  New Ticket</a>
 
 
 

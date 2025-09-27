@@ -1,7 +1,7 @@
 [
   {
     "id": 1,
-    "title": "Login issue- cannot log in",
+    "title": "Login issue",
     "description": "Customer cannot log in to the platform.",
     "customer": "John Doe",
     "priority": "High",
@@ -10,7 +10,7 @@
   },
   {
     "id": 2,
-    "title": "Payment not processed - incorrect data",
+    "title": "Payment not processed ",
     "description": "Payment failed but amount deducted from account.",
     "customer": "Jane Smith",
     "priority": "Critical",
@@ -28,7 +28,7 @@
   },
   {
     "id": 4,
-    "title": "Feature request: Dark mode",
+    "title": "Feature request: Dark",
     "description": "Customer wants dark mode option in settings.",
     "customer": "Emily Davis",
     "priority": "Low",

@@ -6,12 +6,17 @@ import ResolvedTask from './components/ResolvedTask/resolvedTask';
 import Navbar from './components/navbar/navbar';
 import Card from './components/card/card';
 import Card1 from './components/card/card1';
+import Footer from './components/footer/footer';
+
 
 
 let Answer =0;
 let progressCount = 0;
 const TrackProgressCount =()=>{
   progressCount +=1;
+  if(progressCount>10) {
+    progressCount = 10;
+  }
 }
 const TrackResolvedCount =()=>{
   progressCount -=1;
@@ -31,9 +36,7 @@ function App() {
      const nextTicket = data.find((ticket) => ticket.id === count+1);
    
     setCount(count + 1);
-    if(count===10) {
-      setCount(count-10);
-    }
+   
      if (nextTicket) {
       // Append to shownTickets
       setShownTickets((prev) => [...prev, nextTicket]);
@@ -65,25 +68,27 @@ useEffect(() => {
 
 
   return (
-    <div className='bg-gray-100 h-[100vh]'>
+    <div className='bg-gray-100 h-full'>
    <Navbar clickFunc={() => { 
   handleClick(); 
   TrackProgressCount(); 
 }} />
 
+<br /><br />
+
     <div className='flex justify-center items-center gap-4'><Card progress={Answer} />
     <Card1 progress={progressCount} /></div>
-   <br />
-   <p className=' text-2xl font-bold'>Customer Tickets:</p>
-   <br /><br />
+ <br /> <br />
     <TaskStatus  trackResolvedCount={TrackResolvedCount} shownTickets={shownTickets} setShownTickets={setShownTickets} data={data}  />
    
 
     
 
   
-   
-   
+   <br /><br />
+   <footer>
+    <Footer />
+   </footer>
    
    
     </div>

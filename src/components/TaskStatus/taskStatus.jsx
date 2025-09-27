@@ -11,21 +11,33 @@ import Body from '../body/body';
 const TaskStatus = ({ shownTickets, setShownTickets, trackResolvedCount }) => {
   const [completedTickets, setCompletedTickets] = useState([]);
 
-  // Only show latest 10 tickets
-  const visibleTickets = [...shownTickets].slice(-10).reverse();
 
-  // Split tickets into 2 columns (5 per column)
+  const visibleTickets = [...shownTickets];
+
+
   const column1 = visibleTickets.slice(0, 5);
   const column2 = visibleTickets.slice(5, 10);
 
-  // Remove ticket and mark as completed
-  const handleComplete = (ticket) => {
-    setShownTickets((prev) => prev.filter((t) => t.id !== ticket.id));
-    setCompletedTickets((prev) => [ticket, ...prev]); // newest on top
-  };
+
+ const handleComplete = (ticket) => {
+  setShownTickets((prev) => prev.filter((t) => t.id !== ticket.id));
+  
+  setCompletedTickets((prev) => {
+    // put new ticket at the top
+    const updated = [ticket, ...prev];
+    // keep only latest 10
+    return updated.slice(0, 10);
+  });
+
+  trackResolvedCount();
+  removeTicket(ticket.id);
+};
     return (
-        <> <div className=' flex gap-4' style={{ gridAutoFlow: "column" }}>
+        <>   
+        <div className=' flex gap-4' style={{ gridAutoFlow: "column" }}>
+             
              <div className='flex flex-col gap-4 w-1/3'>
+             <p className=' text-2xl font-bold'>Customer Tickets:</p>
             {column1.map((ticket) => (
                     <Ticket ticket={ticket} key={ticket.id} />
                 )).reverse()}
@@ -36,6 +48,8 @@ const TaskStatus = ({ shownTickets, setShownTickets, trackResolvedCount }) => {
          </div>
 
            <div className='flex flex-col gap-4 w-1/3'>
+           <br />
+           
             {column2.map((ticket) => (
                     <Ticket ticket={ticket} key={ticket.id} />
                 )).reverse()}
@@ -45,12 +59,12 @@ const TaskStatus = ({ shownTickets, setShownTickets, trackResolvedCount }) => {
               
          </div>
          <div className='flex flex-col gap-4 w-1/3' >
-            <div className=' h-[20vh]' style={{ gridAutoFlow: "column" }}>
+            <div className=' ' style={{ gridAutoFlow: "column" }}>
              <p className=' text-2xl font-bold'>Task Status</p>
              <br />
              <div className='grid gap-2'>
                 
-                {shownTickets.map((ticket) => (
+                {visibleTickets.reverse().map((ticket) => (
                     <div key={ticket.id} className='bg-white p-2 rounded-lg' >
                        
                         <p className='font-bold text-center'>{ticket.title}</p>
