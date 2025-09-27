@@ -83,7 +83,7 @@ useEffect(() => {
 
 
   return (
-    <div className='bg-gray-100 h-full'>
+   <>
    <Navbar clickFunc={() => { 
   handleClick(); 
   TrackProgressCount();
@@ -92,14 +92,14 @@ useEffect(() => {
 
 <br /><br />
 
-    <div className='flex justify-center items-center gap-4'><Card progress={Answer} />
+    <div className='border grid p-2 lg:flex lg:gap-4 justify-center items-center gap-8'><Card progress={Answer} />
     <Card1 progress={progressCount} /></div>
  <br /> <br />
     <TaskStatus  trackResolvedCount={TrackResolvedCount} shownTickets={shownTickets} setShownTickets={setShownTickets} data={data}  />
    
 <ToastContainer
         position="top-right"
-        autoClose={3000} // duration of toast in ms
+        autoClose={3000} 
         hideProgressBar={false}
         newestOnTop={true}
         closeOnClick
@@ -115,7 +115,7 @@ useEffect(() => {
    </footer>
    
    
-    </div>
+  </>
   );
 }
 export default App;

@@ -38,14 +38,14 @@ const TaskStatus = ({ shownTickets, setShownTickets, trackResolvedCount }) => {
 };
     return (
         <>   
-        <div className=' flex gap-4' style={{ gridAutoFlow: "column" }}>
+        <div className=' grid grid-cols-1 xl:flex gap-4' >
              
-             <div className='flex flex-col gap-4 w-1/3'>
+             <div className=' grid gap-4 w-full xl:flex xl:flex-col xl:gap-4 xl:w-1/3'>
              <p className=' text-2xl font-bold'>Customer Tickets:</p>
            
            {column1.length===0?(
 
-                <div className="bg-gray-100 p-4 rounded-lg text-center text-gray-400">
+                <div className="bg-gray-100 p-4 w-full rounded-xl text-center text-gray-400">
                   No tickets in this column
                 </div>
            ):(
@@ -58,7 +58,7 @@ const TaskStatus = ({ shownTickets, setShownTickets, trackResolvedCount }) => {
               
          </div>
 
-           <div className='flex flex-col gap-4 w-1/3'>
+           <div className=' grid gap-4 w-full xl:flex xl:flex-col xl:gap-4 xl:w-1/3'>
            <br />
            
             {column2.map((ticket) => (
@@ -68,17 +68,17 @@ const TaskStatus = ({ shownTickets, setShownTickets, trackResolvedCount }) => {
             
             
               
-         </div>
-         <div className='flex flex-col gap-4 w-1/3' >
-            <div className=' ' style={{ gridAutoFlow: "column" }}>
+         </div> 
+         <div className='grid gap-4 w-full xl:flex xl:flex-col xl:gap-4 xl:w-1/3' >
+            <div className=' w-full' >
              <p className=' text-2xl font-bold'>Task Status</p>
              <br />
              <div className='grid gap-2'>
                 
                 {visibleTickets.length === 0 ? (
     // Placeholder when no tickets
-    <div className="bg-gray-100 p-4 rounded-lg text-center text-gray-500">
-     Select a ticket to add to Task Status
+    <div className="bg-gray-100 p-4 rounded-xl text-center text-gray-500">
+     Select a ticket to add 
     </div>
   ) : (
     // Render tickets when present
@@ -86,7 +86,7 @@ const TaskStatus = ({ shownTickets, setShownTickets, trackResolvedCount }) => {
       {visibleTickets.reverse().map((ticket) => (
         <div
           key={ticket.id}
-          className="bg-white p-2 rounded-lg flex flex-col items-center gap-2"
+          className="bg-white p-2 rounded-xl flex flex-col items-center gap-2"
         >
           <p className="font-bold text-center">{ticket.title}</p>
           <button
@@ -111,6 +111,7 @@ const TaskStatus = ({ shownTickets, setShownTickets, trackResolvedCount }) => {
             </div>
            
             </div>
+          
       
         </>
     );

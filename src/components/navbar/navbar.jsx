@@ -1,7 +1,7 @@
 
 function Navbar({clickFunc}) {
   return (
-   <div className="navbar bg-base-100 shadow-sm">
+   <div className="navbar bg-base-100 shadow-sm p-4 grid  justify-center items-center lg:flex ">
   <div className="navbar-start">
     {/* <div className="dropdown">
       <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -24,14 +24,14 @@ function Navbar({clickFunc}) {
     <a className="btn btn-ghost text-xl font-bold">CS - Ticket System</a>
   </div>
 
-  <div className="navbar-end flex gap-4">
-    <a className="btn">Home</a>
-    <a className="btn">FAQ</a>
-    <a className="btn">Changelog</a>
-    <a className="btn">Blog</a>
-    <a className="btn">Download</a>
-    <a className="btn">Contact</a>
-    <a className="btn bg-blue-800"  onClick={clickFunc} ><i className="fa-solid fa-plus"></i>  New Ticket</a>
+  <div className="navbar-end grid grid-cols-3  gap-8 lg:flex lg:gap-8">
+    <a className="">Home</a>
+    <a className="">FAQ</a>
+    <a className="">Changelog</a>
+    <a className="">Blog</a>
+    <a className="">Download</a>
+    <a className="">Contact</a>
+    <a className="btn bg-blue-800 w-[20vh] lg:w-[20vh]"  onClick={clickFunc} ><i className="fa-solid fa-plus"></i>  New Ticket</a>
 
 
 

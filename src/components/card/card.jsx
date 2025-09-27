@@ -1,25 +1,34 @@
-import React from 'react';
+import React from "react";
 import BGpng from "../../assets/vector1.png";
 
-const Card = ({progress}) => {
+const Card = ({ progress }) => {
   return (
-    <>
-<div
-  className="flex justify-between items-center p-4 "
-  style={{
-    background: "linear-gradient(to right, #9c27b0, #6a1b9a, #4a148c)" // purple → dark purple → very dark purple
-  }}
->
-      <img src='public/vector1.png' alt="" className='rotate-180  w-[30vh]' />
-      <div className='grid w-full justify-center items-center gap-4 '>
-        <p className='text-white   '>Resolved</p>
-        <p className='text-2xl font-bold text-white text-center '>{progress}</p>
+    <div
+      className="flex flex-col sm:flex-row justify-between items-center p-4 w-full rounded-xl shadow-lg"
+      style={{
+        background: "linear-gradient(to right, #9c27b0, #6a1b9a, #4a148c)",
+      }}
+    >
+      {/* Left Image */}
+      <img
+        src={BGpng}
+        alt="Left"
+        className="w-12 h-12 sm:w-16 sm:h-16 rotate-180"
+      />
+
+      {/* Center Info */}
+      <div className="flex flex-col justify-center items-center gap-2 sm:gap-4 mx-4">
+        <p className="text-white text-sm sm:text-base font-medium">Resolved</p>
+        <p className="text-2xl sm:text-3xl font-bold text-white">{progress}</p>
       </div>
-      <img src='public/vector1.png' alt="" className='rotate-90  w-[30vh]' />
+
+      {/* Right Image */}
+      <img
+        src={BGpng}
+        alt="Right"
+        className="w-12 h-12 sm:w-16 sm:h-16 rotate-90"
+      />
     </div>
-     
-    
-    </>
   );
 };
 
