@@ -7,7 +7,8 @@ import Navbar from './components/navbar/navbar';
 import Card from './components/card/card';
 import Card1 from './components/card/card1';
 import Footer from './components/footer/footer';
-
+import { toast, ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 
 let Answer =0;
@@ -41,7 +42,12 @@ function App() {
       // Append to shownTickets
       setShownTickets((prev) => [...prev, nextTicket]);
     }
-  }
+     toast.success(`New ticket added: ${nextTicket.title}`, {
+    
+    
+  });
+};
+  
   
 
  
@@ -71,7 +77,8 @@ useEffect(() => {
     <div className='bg-gray-100 h-full'>
    <Navbar clickFunc={() => { 
   handleClick(); 
-  TrackProgressCount(); 
+  TrackProgressCount();
+ 
 }} />
 
 <br /><br />
@@ -81,7 +88,15 @@ useEffect(() => {
  <br /> <br />
     <TaskStatus  trackResolvedCount={TrackResolvedCount} shownTickets={shownTickets} setShownTickets={setShownTickets} data={data}  />
    
-
+<ToastContainer
+        position="top-right"
+        autoClose={3000} // duration of toast in ms
+        hideProgressBar={false}
+        newestOnTop={true}
+        closeOnClick
+        pauseOnHover
+        draggable
+      />
     
 
   

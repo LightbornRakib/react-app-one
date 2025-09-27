@@ -6,6 +6,8 @@ import Tickets from '../customertickets/tickets';
 import removeTicket from '../customertickets/tickets';
 import Ticket from '../ticket/ticket';
 import Body from '../body/body';
+import { toast } from 'react-toastify';
+
 
 
 const TaskStatus = ({ shownTickets, setShownTickets, trackResolvedCount }) => {
@@ -28,6 +30,8 @@ const TaskStatus = ({ shownTickets, setShownTickets, trackResolvedCount }) => {
     // keep only latest 10
     return updated.slice(0, 10);
   });
+
+  toast.success('Ticket Completed!');
 
   trackResolvedCount();
   removeTicket(ticket.id);
