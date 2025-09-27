@@ -44,7 +44,7 @@ function App() {
     setCount(count + 1);
    
      if (nextTicket) {
-      // Append to shownTickets
+    
       setShownTickets((prev) => [...prev, nextTicket]);
     }
      toast.success(`New ticket added: ${nextTicket.title}`, {
@@ -83,7 +83,7 @@ useEffect(() => {
 
 
   return (
-   <>
+   <><div className='bg-gray-100'>
    <Navbar clickFunc={() => { 
   handleClick(); 
   TrackProgressCount();
@@ -92,7 +92,7 @@ useEffect(() => {
 
 <br /><br />
 
-    <div className='border grid p-2 lg:flex lg:gap-4 justify-center items-center gap-8'><Card progress={Answer} />
+    <div className=' grid p-2 lg:flex lg:gap-4 justify-center items-center gap-8'><Card progress={Answer} />
     <Card1 progress={progressCount} /></div>
  <br /> <br />
     <TaskStatus  trackResolvedCount={TrackResolvedCount} shownTickets={shownTickets} setShownTickets={setShownTickets} data={data}  />
@@ -114,7 +114,7 @@ useEffect(() => {
     <Footer />
    </footer>
    
-   
+   </div>
   </>
   );
 }
